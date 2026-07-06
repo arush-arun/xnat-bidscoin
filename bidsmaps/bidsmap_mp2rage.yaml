@@ -1,0 +1,469 @@
+$schema: schema.json
+Options:
+  bidscoin:
+    version: 4.6.2
+    subprefix: sub-
+    sesprefix: ses-
+    bidsignore:
+    - extra_data/
+    - sub-*_ct.*
+    unknowntypes:
+    - extra_data
+    ignoretypes:
+    - exclude
+    anon: y
+    stripsuffix: y
+    unzip: null
+  plugins:
+    dcm2niix2bids:
+      command: dcm2niix
+      args: -b y -z y -i n -l n
+      meta:
+      - .json
+      - .tsv
+      - .tsv.gz
+      fallback: y
+DICOM:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+    age<<session_id>>:
+      value: <<PatientAge>>
+      meta:
+        Description: Age of the participant at the time of the acquired session
+        Units: year
+    sex:
+      value: <<PatientSex>>
+      meta:
+        Description: Sex of the participant
+        Levels:
+          M: male
+          F: female
+          O: other
+    height:
+      value: <<PatientSize>>
+      meta:
+        Description: Height of the participant
+        Units: meter
+    weight:
+      value: <<PatientWeight>>
+      meta:
+        Description: Weight of the participant
+        Units: kilogram
+  anat:
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-arush7t/ses-01/005-MP2RAGE_uq_0p75mm_INV1_ND/RR26_12.MR.RESEARCH_24020_FMRS.0005.0001.2026.02.10.12.49.01.153841.19911765.IMA
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: MP2RAGE_uq_0p75mm
+      SeriesDescription: MP2RAGE_uq_0p75mm_INV1_ND
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M'', ''ND'']'
+      SequenceName: tfl3d1_16ns
+      PulseSequenceName: ''
+      SequenceVariant: '[''SK'', ''SP'', ''MP'']'
+      ScanningSequence: '[''GR'', ''IR'']'
+      EchoPulseSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '0.75'
+      FlipAngle: '5'
+      EchoNumbers: '1'
+      EchoTime: '2.45'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4300'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: ND
+      ce: null
+      rec: null
+      run: <<>>
+      echo: null
+      flip: null
+      inv: 1
+      part: mag
+      chunk: null
+      suffix: MP2RAGE
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-arush7t/ses-01/006-MP2RAGE_uq_0p75mm_INV2_ND/RR26_12.MR.RESEARCH_24020_FMRS.0006.0001.2026.02.10.12.49.01.153841.19915380.IMA
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: MP2RAGE_uq_0p75mm
+      SeriesDescription: MP2RAGE_uq_0p75mm_INV2_ND
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M'', ''ND'']'
+      SequenceName: tfl3d1_16ns
+      PulseSequenceName: ''
+      SequenceVariant: '[''SK'', ''SP'', ''MP'']'
+      ScanningSequence: '[''GR'', ''IR'']'
+      EchoPulseSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '0.75'
+      FlipAngle: '6'
+      EchoNumbers: '1'
+      EchoTime: '2.45'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4300'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: ND
+      ce: null
+      rec: null
+      run: <<>>
+      echo: null
+      flip: null
+      inv: 2
+      part: mag
+      chunk: null
+      suffix: MP2RAGE
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-arush7t/ses-01/007-MP2RAGE_uq_0p75mm_UNI-DEN_ND/RR26_12.MR.RESEARCH_24020_FMRS.0007.0001.2026.02.10.12.49.01.153841.19918977.IMA
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: MP2RAGE_uq_0p75mm
+      SeriesDescription: MP2RAGE_uq_0p75mm_UNI-DEN_ND
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''M'', ''ND'', ''UNI'']'
+      SequenceName: tfl3d1_16ns
+      PulseSequenceName: ''
+      SequenceVariant: '[''SK'', ''SP'', ''MP'']'
+      ScanningSequence: '[''GR'', ''IR'']'
+      EchoPulseSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '0.75'
+      FlipAngle: '0'
+      EchoNumbers: '1'
+      EchoTime: '2.45'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4300'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: ND
+      ce: null
+      rec: null
+      run: <<>>
+      chunk: null
+      suffix: UNIT1
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-arush7t/ses-01/008-MP2RAGE_uq_0p75mm_INV1/RR26_12.MR.RESEARCH_24020_FMRS.0008.0001.2026.02.10.12.49.01.153841.19925607.IMA
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: MP2RAGE_uq_0p75mm
+      SeriesDescription: MP2RAGE_uq_0p75mm_INV1
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M'', ''DIS3D'', ''DIS2D'']'
+      SequenceName: tfl3d1_16ns
+      PulseSequenceName: ''
+      SequenceVariant: '[''SK'', ''SP'', ''MP'']'
+      ScanningSequence: '[''GR'', ''IR'']'
+      EchoPulseSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '0.75'
+      FlipAngle: '5'
+      EchoNumbers: '1'
+      EchoTime: '2.45'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4300'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: null
+      ce: null
+      rec: null
+      run: <<>>
+      echo: null
+      flip: null
+      inv: 1
+      part: mag
+      chunk: null
+      suffix: MP2RAGE
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-arush7t/ses-01/009-MP2RAGE_uq_0p75mm_INV2/RR26_12.MR.RESEARCH_24020_FMRS.0009.0001.2026.02.10.12.49.01.153841.19930255.IMA
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: MP2RAGE_uq_0p75mm
+      SeriesDescription: MP2RAGE_uq_0p75mm_INV2
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M'', ''DIS3D'', ''DIS2D'']'
+      SequenceName: tfl3d1_16ns
+      PulseSequenceName: ''
+      SequenceVariant: '[''SK'', ''SP'', ''MP'']'
+      ScanningSequence: '[''GR'', ''IR'']'
+      EchoPulseSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '0.75'
+      FlipAngle: '6'
+      EchoNumbers: '1'
+      EchoTime: '2.45'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4300'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: null
+      ce: null
+      rec: null
+      run: <<>>
+      echo: null
+      flip: null
+      inv: 2
+      part: mag
+      chunk: null
+      suffix: MP2RAGE
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-arush7t/ses-01/010-MP2RAGE_uq_0p75mm_UNI-DEN/RR26_12.MR.RESEARCH_24020_FMRS.0010.0001.2026.02.10.12.49.01.153841.19934904.IMA
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: MP2RAGE_uq_0p75mm
+      SeriesDescription: MP2RAGE_uq_0p75mm_UNI-DEN
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''M'', ''UNI'', ''DIS3D'', ''DIS2D'']'
+      SequenceName: tfl3d1_16ns
+      PulseSequenceName: ''
+      SequenceVariant: '[''SK'', ''SP'', ''MP'']'
+      ScanningSequence: '[''GR'', ''IR'']'
+      EchoPulseSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '0.75'
+      FlipAngle: '0'
+      EchoNumbers: '1'
+      EchoTime: '2.45'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4300'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: null
+      ce: null
+      rec: null
+      run: <<>>
+      chunk: null
+      suffix: UNIT1
+    meta: {}
+    events: {}
+  func: []
+  perf: []
+  dwi: []
+  fmap: []
+  pet: []
+  eeg: []
+  ieeg: []
+  extra_data: []
+  exclude: []
+Presentation:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+  beh: []
+  eeg: []
+  ieeg: []
+  meg: []
+  nirs: []
+  func: []
+  extra_data: []
+  exclude: []
+Psychopy:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+  beh: []
+  eeg: []
+  ieeg: []
+  meg: []
+  nirs: []
+  func: []
+  extra_data: []
+  exclude: []
+Logdata:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+  beh: []
+  eeg: []
+  ieeg: []
+  meg: []
+  nirs: []
+  func: []
+  extra_data: []
+  exclude: []
+PAR:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+  anat: []
+  func: []
+  perf: []
+  dwi: []
+  fmap: []
+  extra_data: []
+  exclude: []
+SPAR:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+  mrs: []
+  extra_data: []
+  exclude: []
+Twix:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+    age:
+      value: <<PatientAge>>
+      meta:
+        Description: Age of the participant at the time of the acquired session
+        Units: year
+    sex:
+      value: <<PatientSex>>
+      meta:
+        Description: Sex of the participant
+        Levels:
+          M: male
+          F: female
+          O: other
+    height:
+      value: <<PatientSize>>
+      meta:
+        Description: Height of the participant
+        Units: meter
+    weight:
+      value: <<PatientWeight>>
+      meta:
+        Description: Weight of the participant
+        Units: kilogram
+  mrs: []
+  extra_data: []
+  exclude: []
+Pfile:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+    age:
+      value: <<rhr_rh_scan_date>>-<<rhe_dateofbirth>>
+      meta:
+        Description: Age of the participant at the time of the acquired session
+        Units: year
+    sex:
+      value: <<rhe_patsex>>
+      meta:
+        Description: Sex of the participant
+        Levels:
+          M: male
+          F: female
+          O: other
+  mrs: []
+  extra_data: []
+  exclude: []
+Nibabel:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+  anat: []
+  func: []
+  perf: []
+  dwi: []
+  fmap: []
+  extra_data: []
+  exclude: []

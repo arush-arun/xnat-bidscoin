@@ -1,0 +1,1327 @@
+$schema: schema.json
+Options:
+  bidscoin:
+    version: 4.6.2
+    subprefix: sub-
+    sesprefix: ses-
+    bidsignore:
+    - extra_data/
+    - sub-*_ct.*
+    unknowntypes:
+    - extra_data
+    ignoretypes:
+    - exclude
+    anon: y
+    stripsuffix: y
+    unzip: null
+  plugins:
+    dcm2niix2bids:
+      command: dcm2niix
+      args: -b y -z y -i n -l n
+      meta:
+      - .json
+      - .tsv
+      - .tsv.gz
+      fallback: y
+DICOM:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+    age<<session_id>>:
+      value: <<PatientAge>>
+      meta:
+        Description: Age of the participant at the time of the acquired session
+        Units: year
+    sex:
+      value: <<PatientSex>>
+      meta:
+        Description: Sex of the participant
+        Levels:
+          M: male
+          F: female
+          O: other
+    height:
+      value: <<PatientSize>>
+      meta:
+        Description: Height of the participant
+        Units: meter
+    weight:
+      value: <<PatientWeight>>
+      meta:
+        Description: Weight of the participant
+        Units: kilogram
+  anat:
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/10-csTFL_mp2rage_1mm_iso_CP_acc4_6_UNI_DEN/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-10-1-7w6k2l.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: csTFL_mp2rage_1mm-iso_CP_acc4.6
+      SeriesDescription: csTFL_mp2rage_1mm-iso_CP_acc4.6_UNI-DEN
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''T1'', ''UNIFORM'']'
+      SequenceName: ''
+      PulseSequenceName: WIP_tfl3d1_190ns
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 3D
+      SliceThickness: '1'
+      FlipAngle: '0'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '2.88'
+      RepetitionTime: '5000'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: 1mmiso
+      ce: null
+      rec: null
+      run: <<>>
+      chunk: null
+      suffix: UNIT1
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/6-t1_mprage_sag_p2_iso/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-6-1-y6fc19.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: t1_mprage_sag_p2_iso
+      SeriesDescription: t1_mprage_sag_p2_iso
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .tfl3d1_192ns
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 3D
+      SliceThickness: '0.9'
+      FlipAngle: '9'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '2.32'
+      RepetitionTime: '1900'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: null
+      ce: null
+      rec: null
+      run: <<>>
+      echo: null
+      part: mag
+      chunk: null
+      suffix: T1w
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/7-csTFL_mp2rage_1mm_iso_CP_acc4_6_INV1/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-7-1-1q4oj3p.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: csTFL_mp2rage_1mm-iso_CP_acc4.6
+      SeriesDescription: csTFL_mp2rage_1mm-iso_CP_acc4.6_INV1
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''T1'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: WIP_tfl3d1_190ns
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 3D
+      SliceThickness: '1'
+      FlipAngle: '4'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '2.88'
+      RepetitionTime: '5000'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: 1mmiso
+      ce: null
+      rec: null
+      run: <<>>
+      echo: null
+      flip: null
+      inv: 1
+      part: mag
+      chunk: null
+      suffix: MP2RAGE
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/8-csTFL_mp2rage_1mm_iso_CP_acc4_6_INV2/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-8-1-31t5wv.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: csTFL_mp2rage_1mm-iso_CP_acc4.6
+      SeriesDescription: csTFL_mp2rage_1mm-iso_CP_acc4.6_INV2
+      ImageType: '[''ORIGINAL'', ''PRIMARY'']'
+      SequenceName: ''
+      PulseSequenceName: WIP_tfl3d1_190ns
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 3D
+      SliceThickness: '1'
+      FlipAngle: '5'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '2.88'
+      RepetitionTime: '5000'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: 1mmiso
+      ce: null
+      rec: null
+      run: <<>>
+      echo: null
+      flip: null
+      inv: 2
+      part: mag
+      chunk: null
+      suffix: MP2RAGE
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/9-csTFL_mp2rage_1mm_iso_CP_acc4_6_UNI_Images/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-9-1-wcu4wb.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: csTFL_mp2rage_1mm-iso_CP_acc4.6
+      SeriesDescription: csTFL_mp2rage_1mm-iso_CP_acc4.6_UNI_Images
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''T1'', ''UNIFORM'']'
+      SequenceName: ''
+      PulseSequenceName: WIP_tfl3d1_190ns
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 3D
+      SliceThickness: '1'
+      FlipAngle: '0'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '2.88'
+      RepetitionTime: '5000'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: 1mmiso
+      ce: null
+      rec: null
+      run: <<>>
+      chunk: null
+      suffix: UNIT1
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-arush7t/ses-01/005-MP2RAGE_uq_0p75mm_INV1_ND/RR26_12.MR.RESEARCH_24020_FMRS.0005.0001.2026.02.10.12.49.01.153841.19911765.IMA
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: MP2RAGE_uq_0p75mm
+      SeriesDescription: MP2RAGE_uq_0p75mm_INV1_ND
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M'', ''ND'']'
+      SequenceName: tfl3d1_16ns
+      PulseSequenceName: ''
+      SequenceVariant: '[''SK'', ''SP'', ''MP'']'
+      ScanningSequence: '[''GR'', ''IR'']'
+      EchoPulseSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '0.75'
+      FlipAngle: '5'
+      EchoNumbers: '1'
+      EchoTime: '2.45'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4300'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: ND
+      ce: null
+      rec: null
+      run: <<>>
+      echo: null
+      flip: null
+      inv: 1
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 1
+      chunk: null
+      suffix: MP2RAGE
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-arush7t/ses-01/006-MP2RAGE_uq_0p75mm_INV2_ND/RR26_12.MR.RESEARCH_24020_FMRS.0006.0001.2026.02.10.12.49.01.153841.19915380.IMA
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: MP2RAGE_uq_0p75mm
+      SeriesDescription: MP2RAGE_uq_0p75mm_INV2_ND
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M'', ''ND'']'
+      SequenceName: tfl3d1_16ns
+      PulseSequenceName: ''
+      SequenceVariant: '[''SK'', ''SP'', ''MP'']'
+      ScanningSequence: '[''GR'', ''IR'']'
+      EchoPulseSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '0.75'
+      FlipAngle: '6'
+      EchoNumbers: '1'
+      EchoTime: '2.45'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4300'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: ND
+      ce: null
+      rec: null
+      run: <<>>
+      echo: null
+      flip: null
+      inv: 2
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 1
+      chunk: null
+      suffix: MP2RAGE
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-arush7t/ses-01/007-MP2RAGE_uq_0p75mm_UNI-DEN_ND/RR26_12.MR.RESEARCH_24020_FMRS.0007.0001.2026.02.10.12.49.01.153841.19918977.IMA
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: MP2RAGE_uq_0p75mm
+      SeriesDescription: MP2RAGE_uq_0p75mm_UNI-DEN_ND
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''M'', ''ND'', ''UNI'']'
+      SequenceName: tfl3d1_16ns
+      PulseSequenceName: ''
+      SequenceVariant: '[''SK'', ''SP'', ''MP'']'
+      ScanningSequence: '[''GR'', ''IR'']'
+      EchoPulseSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '0.75'
+      FlipAngle: '0'
+      EchoNumbers: '1'
+      EchoTime: '2.45'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4300'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: ND
+      ce: null
+      rec: null
+      run: <<>>
+      chunk: null
+      suffix: UNIT1
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-arush7t/ses-01/008-MP2RAGE_uq_0p75mm_INV1/RR26_12.MR.RESEARCH_24020_FMRS.0008.0001.2026.02.10.12.49.01.153841.19925607.IMA
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: MP2RAGE_uq_0p75mm
+      SeriesDescription: MP2RAGE_uq_0p75mm_INV1
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M'', ''DIS3D'', ''DIS2D'']'
+      SequenceName: tfl3d1_16ns
+      PulseSequenceName: ''
+      SequenceVariant: '[''SK'', ''SP'', ''MP'']'
+      ScanningSequence: '[''GR'', ''IR'']'
+      EchoPulseSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '0.75'
+      FlipAngle: '5'
+      EchoNumbers: '1'
+      EchoTime: '2.45'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4300'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: null
+      ce: null
+      rec: null
+      run: <<>>
+      echo: null
+      flip: null
+      inv: 1
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 1
+      chunk: null
+      suffix: MP2RAGE
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-arush7t/ses-01/009-MP2RAGE_uq_0p75mm_INV2/RR26_12.MR.RESEARCH_24020_FMRS.0009.0001.2026.02.10.12.49.01.153841.19930255.IMA
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: MP2RAGE_uq_0p75mm
+      SeriesDescription: MP2RAGE_uq_0p75mm_INV2
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M'', ''DIS3D'', ''DIS2D'']'
+      SequenceName: tfl3d1_16ns
+      PulseSequenceName: ''
+      SequenceVariant: '[''SK'', ''SP'', ''MP'']'
+      ScanningSequence: '[''GR'', ''IR'']'
+      EchoPulseSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '0.75'
+      FlipAngle: '6'
+      EchoNumbers: '1'
+      EchoTime: '2.45'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4300'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: null
+      ce: null
+      rec: null
+      run: <<>>
+      echo: null
+      flip: null
+      inv: 2
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 1
+      chunk: null
+      suffix: MP2RAGE
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-arush7t/ses-01/010-MP2RAGE_uq_0p75mm_UNI-DEN/RR26_12.MR.RESEARCH_24020_FMRS.0010.0001.2026.02.10.12.49.01.153841.19934904.IMA
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: MP2RAGE_uq_0p75mm
+      SeriesDescription: MP2RAGE_uq_0p75mm_UNI-DEN
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''M'', ''UNI'', ''DIS3D'', ''DIS2D'']'
+      SequenceName: tfl3d1_16ns
+      PulseSequenceName: ''
+      SequenceVariant: '[''SK'', ''SP'', ''MP'']'
+      ScanningSequence: '[''GR'', ''IR'']'
+      EchoPulseSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '0.75'
+      FlipAngle: '0'
+      EchoNumbers: '1'
+      EchoTime: '2.45'
+      EffectiveEchoTime: ''
+      RepetitionTime: '4300'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      task: null
+      acq: null
+      ce: null
+      rec: null
+      run: <<>>
+      chunk: null
+      suffix: UNIT1
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/25-t2_tse_dark_fluid_tra_p3/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-25-1-1cxhx16.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: t2_tse_dark-fluid_tra_p3
+      SeriesDescription: t2_tse_dark-fluid_tra_p3
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .tir2d1_17
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: 2D
+      SliceThickness: '4'
+      FlipAngle: '150'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '91.0'
+      RepetitionTime: '8000'
+      PhaseEncodingDirection: ''
+    bids:
+      task: null
+      acq: null
+      ce: null
+      rec: null
+      run: <<>>
+      echo: null
+      part: mag
+      chunk: null
+      suffix: FLAIR
+    meta: {}
+    events: {}
+  func:
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/11-OPTO_LEARN/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-11-1-kxzu78.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: OPTO LEARN
+      SeriesDescription: OPTO LEARN
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''FMRI'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .epfid2d1_72
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 2D
+      SliceThickness: '2.6'
+      FlipAngle: '80'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '30.0'
+      RepetitionTime: '1000'
+      PhaseEncodingDirection: ''
+    bids:
+      task: OptoLearn
+      acq: null
+      ce: null
+      dir: ''
+      rec: null
+      run: <<>>
+      echo: null
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 1
+      chunk: null
+      suffix: bold
+    meta:
+      TaskName: Opto Learn
+      B0FieldSource: null
+      B0FieldIdentifier: null
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/14-AP_MB4_BOLD_FT_B1/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-14-1-13xnx5d.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: AP_MB4_BOLD_FT_B1
+      SeriesDescription: AP_MB4_BOLD_FT_B1
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''FMRI'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .epfid2d1_72
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 2D
+      SliceThickness: '2.6'
+      FlipAngle: '80'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '30.0'
+      RepetitionTime: '1000'
+      PhaseEncodingDirection: ''
+    bids:
+      task: FTB1
+      acq: null
+      ce: null
+      dir: ''
+      rec: null
+      run: <<>>
+      echo: null
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 1
+      chunk: null
+      suffix: bold
+    meta:
+      TaskName: Fear Training B1
+      B0FieldSource: null
+      B0FieldIdentifier: null
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/20-AP_MB4_BOLD_FT_B2/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-20-1-1rmgaad.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: AP_MB4_BOLD_FT_B2
+      SeriesDescription: AP_MB4_BOLD_FT_B2
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''FMRI'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .epfid2d1_72
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 2D
+      SliceThickness: '2.6'
+      FlipAngle: '80'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '30.0'
+      RepetitionTime: '1000'
+      PhaseEncodingDirection: ''
+    bids:
+      task: FTB2
+      acq: null
+      ce: null
+      dir: ''
+      rec: null
+      run: <<>>
+      echo: null
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 1
+      chunk: null
+      suffix: bold
+    meta:
+      TaskName: Fear Training B2
+      B0FieldSource: null
+      B0FieldIdentifier: null
+    events: {}
+  perf: []
+  dwi:
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/27-SMS3_DIFF_B0_B3000_96/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-27-1-oonl1r.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: SMS3_DIFF_B0_B3000_96
+      SeriesDescription: SMS3_DIFF_B0_B3000_96
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''DIFFUSION'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .epse2d1_104
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 2D
+      SliceThickness: '2'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '48.0'
+      RepetitionTime: '2800'
+      PhaseEncodingDirection: ''
+    bids:
+      acq: multishell
+      rec: null
+      dir: AP
+      run: <<>>
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 1
+      chunk: null
+      suffix: dwi
+    meta:
+      B0FieldSource: null
+      B0FieldIdentifier: null
+    events: {}
+  fmap:
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/23-gre_field_mapping/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-23-1-53wlrc.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: gre_field_mapping
+      SeriesDescription: gre_field_mapping
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .fm2d2r
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 2D
+      SliceThickness: '2.6'
+      FlipAngle: '60'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '4.92'
+      RepetitionTime: '520'
+      PhaseEncodingDirection: ''
+    bids:
+      acq: null
+      run: <<>>
+      chunk: null
+      suffix: magnitude1
+    meta:
+      B0FieldIdentifier: null
+      IntendedFor: null
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/24-gre_field_mapping/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-24-1-1h5bldj.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: gre_field_mapping
+      SeriesDescription: gre_field_mapping
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''P'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .fm2d2r
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 2D
+      SliceThickness: '2.6'
+      FlipAngle: '60'
+      EchoNumbers: '2'
+      EchoTime: ''
+      EffectiveEchoTime: '7.38'
+      RepetitionTime: '520'
+      PhaseEncodingDirection: ''
+    bids:
+      acq: null
+      run: <<>>
+      chunk: null
+      suffix: phasediff
+    meta:
+      B0FieldIdentifier: null
+      IntendedFor: null
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/26-B0_PA/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-26-1-125pdye.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: B0_PA
+      SeriesDescription: B0_PA
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''DIFFUSION'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .epse2d1_122
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 2D
+      SliceThickness: '2'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '75.0'
+      RepetitionTime: '4100'
+      PhaseEncodingDirection: ''
+    bids:
+      acq: dwi
+      ce: null
+      dir: PA
+      run: <<>>
+      chunk: null
+      suffix: epi
+      part:
+      - ''
+      - mag
+      - phase
+      - real
+      - imag
+      - 0
+    meta:
+      B0FieldSource: null
+      B0FieldIdentifier: null
+    events: {}
+  pet: []
+  eeg: []
+  ieeg: []
+  extra_data: []
+  exclude:
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/12-MoCoSeries/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-12-1-6z89gs.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: OPTO LEARN
+      SeriesDescription: MoCoSeries
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''FMRI'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .epfid2d1_72
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 2D
+      SliceThickness: '2.6'
+      FlipAngle: '80'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '30.0'
+      RepetitionTime: '1000'
+      PhaseEncodingDirection: ''
+    bids:
+      acq: null
+      suffix: ''
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/15-MoCoSeries/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-15-1-18gux0a.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: AP_MB4_BOLD_FT_B1
+      SeriesDescription: MoCoSeries
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''FMRI'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .epfid2d1_72
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 2D
+      SliceThickness: '2.6'
+      FlipAngle: '80'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '30.0'
+      RepetitionTime: '1000'
+      PhaseEncodingDirection: ''
+    bids:
+      acq: null
+      suffix: ''
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/2-AAHead_Scout_-DICOM/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-2-1-13uxkmw.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: AAHead_Scout_
+      SeriesDescription: AAHead_Scout_
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''M'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .fl3d1_ns
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '1.6'
+      FlipAngle: '8'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '1.37'
+      RepetitionTime: '3.15'
+      InPlanePhaseEncodingDirection: ROW
+    bids:
+      acq: AAHeadScout
+      task: AAHeadScout
+      echo: '1'
+      suffix: ''
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/21-MoCoSeries/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-21-1-u85mo5.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: AP_MB4_BOLD_FT_B2
+      SeriesDescription: MoCoSeries
+      ImageType: '[''ORIGINAL'', ''PRIMARY'', ''FMRI'', ''NONE'']'
+      SequenceName: ''
+      PulseSequenceName: .epfid2d1_72
+      SequenceVariant: ''
+      ScanningSequence: ''
+      EchoPulseSequence: GRADIENT
+      MRAcquisitionType: 2D
+      SliceThickness: '2.6'
+      FlipAngle: '80'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '30.0'
+      RepetitionTime: '1000'
+      PhaseEncodingDirection: ''
+    bids:
+      acq: null
+      suffix: ''
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/29-SMS3_DIFF_B0_B3000_96_ADC/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-29-1-19rg6w7.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: SMS3_DIFF_B0_B3000_96
+      SeriesDescription: SMS3_DIFF_B0_B3000_96_ADC
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''DIFFUSION'', ''ADC'']'
+      SequenceName: ''
+      PulseSequenceName: .epse2d1_104
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: 2D
+      SliceThickness: '2'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '48.0'
+      RepetitionTime: '2800'
+      InPlanePhaseEncodingDirection: COLUMN
+    bids:
+      acq: SMS3DIFFB0B300096
+      task: SMS3DIFFB0B300096ADC
+      echo: '1'
+      suffix: ''
+      rec: DERIVED
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/3-AAHead_Scout__MPR_sag/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-3-1-1ifvez0.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: AAHead_Scout_
+      SeriesDescription: AAHead_Scout__MPR_sag
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''MPR'', ''RESAMPLED'']'
+      SequenceName: ''
+      PulseSequenceName: .fl3d1_ns
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '1.6'
+      FlipAngle: '8'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '1.37'
+      RepetitionTime: '3.15'
+      InPlanePhaseEncodingDirection: OTHER
+    bids:
+      acq: AAHeadScout
+      task: AAHeadScoutMPRsag
+      echo: '1'
+      suffix: ''
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/31-SMS3_DIFF_B0_B3000_96_EXP/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-31-1-17w6tsg.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: SMS3_DIFF_B0_B3000_96
+      SeriesDescription: SMS3_DIFF_B0_B3000_96_EXP
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''DIFFUSION'', ''EXP'']'
+      SequenceName: ''
+      PulseSequenceName: .epse2d1_104
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: 2D
+      SliceThickness: '2'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '48.0'
+      RepetitionTime: '2800'
+      InPlanePhaseEncodingDirection: COLUMN
+    bids:
+      acq: SMS3DIFFB0B300096
+      task: SMS3DIFFB0B300096EXP
+      echo: '1'
+      suffix: ''
+      rec: DERIVED
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/32-SMS3_DIFF_B0_B3000_96_FA/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-32-1-sjuxio.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: SMS3_DIFF_B0_B3000_96
+      SeriesDescription: SMS3_DIFF_B0_B3000_96_FA
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''DIFFUSION'', ''FA'']'
+      SequenceName: ''
+      PulseSequenceName: .epse2d1_104
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: 2D
+      SliceThickness: '2'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '48.0'
+      RepetitionTime: '2800'
+      InPlanePhaseEncodingDirection: COLUMN
+    bids:
+      acq: SMS3DIFFB0B300096
+      task: SMS3DIFFB0B300096FA
+      echo: '1'
+      suffix: ''
+      rec: DERIVED
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/35-SMS3_DIFF_B0_B3000_96_TENSOR_B0/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-35-1-sqhhhb.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: SMS3_DIFF_B0_B3000_96
+      SeriesDescription: SMS3_DIFF_B0_B3000_96_TENSOR_B0
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''DIFFUSION'', ''TENSOR_B0'']'
+      SequenceName: ''
+      PulseSequenceName: .epse2d1_104
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: 2D
+      SliceThickness: '2'
+      FlipAngle: '90'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '48.0'
+      RepetitionTime: '2800'
+      InPlanePhaseEncodingDirection: COLUMN
+    bids:
+      acq: SMS3DIFFB0B300096
+      task: SMS3DIFFB0B300096TENSORB0
+      echo: '1'
+      suffix: ''
+      rec: DERIVED
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/4-AAHead_Scout__MPR_cor/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-4-1-1126du7.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: AAHead_Scout_
+      SeriesDescription: AAHead_Scout__MPR_cor
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''MPR'', ''RESAMPLED'']'
+      SequenceName: ''
+      PulseSequenceName: .fl3d1_ns
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '1.6'
+      FlipAngle: '8'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '1.37'
+      RepetitionTime: '3.15'
+      InPlanePhaseEncodingDirection: OTHER
+    bids:
+      acq: AAHeadScout
+      task: AAHeadScoutMPRcor
+      echo: '1'
+      suffix: ''
+    meta: {}
+    events: {}
+  - provenance: /home/uqahonne/uq/nif/project_xnat/bidscoin_test/sourcedata/sub-EMOTYP/ses-01/5-AAHead_Scout__MPR_tra/1.3.12.2.1107.5.2.64.213504.30000026061807362258200000004-5-1-1sedovh.dcm
+    properties:
+      filepath: ''
+      filename: ''
+      filesize: ''
+      nrfiles: null
+    attributes:
+      Modality: MR
+      ProtocolName: AAHead_Scout_
+      SeriesDescription: AAHead_Scout__MPR_tra
+      ImageType: '[''DERIVED'', ''PRIMARY'', ''MPR'', ''RESAMPLED'']'
+      SequenceName: ''
+      PulseSequenceName: .fl3d1_ns
+      SequenceVariant: ''
+      ScanningSequence: ''
+      MRAcquisitionType: 3D
+      SliceThickness: '1.6'
+      FlipAngle: '8'
+      EchoNumbers: '1'
+      EchoTime: ''
+      EffectiveEchoTime: '1.37'
+      RepetitionTime: '3.15'
+      InPlanePhaseEncodingDirection: OTHER
+    bids:
+      acq: AAHeadScout
+      task: AAHeadScoutMPRtra
+      echo: '1'
+      suffix: ''
+    meta: {}
+    events: {}
+Presentation:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+  beh: []
+  eeg: []
+  ieeg: []
+  meg: []
+  nirs: []
+  func: []
+  extra_data: []
+  exclude: []
+Psychopy:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+  beh: []
+  eeg: []
+  ieeg: []
+  meg: []
+  nirs: []
+  func: []
+  extra_data: []
+  exclude: []
+Logdata:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+  beh: []
+  eeg: []
+  ieeg: []
+  meg: []
+  nirs: []
+  func: []
+  extra_data: []
+  exclude: []
+PAR:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+  anat: []
+  func: []
+  perf: []
+  dwi: []
+  fmap: []
+  extra_data: []
+  exclude: []
+SPAR:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+  mrs: []
+  extra_data: []
+  exclude: []
+Twix:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+    age:
+      value: <<PatientAge>>
+      meta:
+        Description: Age of the participant at the time of the acquired session
+        Units: year
+    sex:
+      value: <<PatientSex>>
+      meta:
+        Description: Sex of the participant
+        Levels:
+          M: male
+          F: female
+          O: other
+    height:
+      value: <<PatientSize>>
+      meta:
+        Description: Height of the participant
+        Units: meter
+    weight:
+      value: <<PatientWeight>>
+      meta:
+        Description: Weight of the participant
+        Units: kilogram
+  mrs: []
+  extra_data: []
+  exclude: []
+Pfile:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+    age:
+      value: <<rhr_rh_scan_date>>-<<rhe_dateofbirth>>
+      meta:
+        Description: Age of the participant at the time of the acquired session
+        Units: year
+    sex:
+      value: <<rhe_patsex>>
+      meta:
+        Description: Sex of the participant
+        Levels:
+          M: male
+          F: female
+          O: other
+  mrs: []
+  extra_data: []
+  exclude: []
+Nibabel:
+  participant:
+    participant_id:
+      value: <<filepath:/sub-(.*?)/>>
+      meta:
+        Description: The unique participant identifier of the form sub-<label>, matching
+          a participant entity found in the dataset
+    session_id:
+      value: <<filepath:/sub-.*?/ses-(.*?)/>>
+      meta:
+        Description: The session identifier of the form ses-<label>, matching a session
+          found in the dataset
+  anat: []
+  func: []
+  perf: []
+  dwi: []
+  fmap: []
+  extra_data: []
+  exclude: []
